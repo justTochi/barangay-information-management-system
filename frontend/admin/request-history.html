@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barangay Bonifacio Information Management System</title>
+
+  <link rel="stylesheet" href="../assets/css/style.css?v=74" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <link rel="stylesheet" href="css/admin-notifications.css?v=9" />
+  <script src="../assets/js/app-dialog.js?v=4"></script>
+  </head>
+
+  <body class="homepage split-view">
+
+  <!-- NAVIGATION -->
+
+  <nav class="navbar">
+    <div class="admin-user">
+      <div class="admin-profile">
+        A
+      </div>
+
+      <div class="admin-user-info">
+        <span>Welcome,</span>
+        <strong>Admin</strong>
+      </div>
+    </div>
+    <div class="navbar-right">
+      <div class="notif-wrap" data-notification-mode="admin">
+        <button type="button" id="notifBellBtn" class="notif-bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="notifPanel"><i class="fi fi-rr-bell" aria-hidden="true"></i><span class="notif-dot" id="notifDot" hidden></span></button>
+        <div id="notifPanel" class="notif-panel" role="dialog" aria-label="Notifications" hidden></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SIDEBAR -->
+
+  <div class="sidebar">
+
+    <div class="barangay-logo">
+      <img src="../assets/images/bimslogo.jpg" alt="Barangay Bonifacio Logo">
+      <span>Barangay Bonifacio</span>
+    </div>
+
+    <h3>Admin Menu</h3>
+
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="residents.html">Residents</a>
+    <a href="admin-docsreq.html">Request Documents</a>
+    <a href="request-history.html" class="active">Requests History</a>
+    <a href="user-verification.html">Verify User</a>
+    <a href="../../backend/user/logout.php" class="logout-link">Logout</a>
+
+  </div>
+
+  <!-- MAIN SECTION -->
+  <main class="main-section">
+
+    <div class="request-header">
+      <h2>Request History</h2>
+      <p>View completed document requests history.</p>
+    </div>
+
+    <div class="table-toolbar history-filters">
+      <label for="historyStatusFilter">Filter by Status:</label>
+      <select id="historyStatusFilter">
+        <option value="all">All Statuses</option>
+        <option value="completed">Completed</option>
+        <option value="rejected">Rejected</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+
+    <div class="request-table-container" tabindex="0" aria-label="Request history table">
+      <table class="request-table">
+
+        <thead>
+          <tr>
+            <th>Request id</th>
+            <th>Resident</th>
+            <th>Document</th>
+            <th>Purpose</th>
+            <th>Date Requested</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody id="historyTableBody">
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 24px; color: #64748b;">Loading request history...</td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+
+  </main>
+
+  <!-- HISTORY DETAILS MODAL -->
+  <dialog id="historyDetailsModal" class="message-dialog history-details-dialog">
+    <h2 id="modalDocTitle" class="history-details-title">Document Request Details</h2>
+    <div class="history-details-content">
+      <div><strong>Resident:</strong> <span id="modalResident"></span></div>
+      <div><strong>Document:</strong> <span id="modalDocument"></span></div>
+      <div><strong>Purpose:</strong> <span id="modalPurpose"></span></div>
+      <div><strong>Description:</strong> <span id="modalDescription"></span></div>
+      <div><strong>Status:</strong> <span id="modalStatusBadge"></span></div>
+      <div><strong>Date Requested:</strong> <span id="modalDate"></span></div>
+      <div id="modalRemarksRow" class="history-details-message">
+        <strong>Administrator Message</strong>
+        <p id="modalRemarks"></p>
+        <small id="modalProcessedDate"></small>
+      </div>
+    </div>
+    <form method="dialog" class="history-details-actions">
+      <button type="button" id="closeHistoryDetails">Close</button>
+    </form>
+  </dialog>
+
+  <script src="js/logout.js?v=2"></script>
+  <script src="js/script.js?v=7"></script>
+  <script src="../user/js/notification-bell.js?v=3"></script>
+  <script src="js/admin-badges.js?v=1"></script>
+</body>
+</html>

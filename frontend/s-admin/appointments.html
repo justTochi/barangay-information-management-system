@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barangay Bonifacio Information Management System</title>
+  <link rel="stylesheet" href="css/admins.css?v=37" />
+  <link rel="stylesheet" href="../s-admin/css/style.css?v=6" />
+  <script src="../assets/js/app-dialog.js?v=4"></script>
+  <script src="../admin/js/logout.js?v=2" defer></script>
+  <script src="../assets/js/document-preview-viewer.js?v=12"></script>
+  <script src="js/superadmin-session.js?v=1" defer></script>
+  <script src="js/appointments.js?v=6" defer></script>
+</head>
+
+<body class="homepage">
+
+  <!-- NAVIGATION -->
+
+  <nav class="navbar">
+    <div class="admin-user">
+      <div class="admin-profile">
+        A
+      </div>
+
+      <div class="admin-user-info">
+        <span>Welcome,</span>
+        <strong>Admin</strong>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SIDEBAR -->
+
+  <div class="sidebar">
+
+    <div class="barangay-logo">
+      <img src="../assets/images/bimslogo.jpg" alt="Barangay Bonifacio Logo">
+      <span>Barangay Bonifacio</span>
+    </div>
+
+    <h3>Superadmin Menu</h3>
+
+    <a href="s-admin-dashboard.html">Dashboard</a>
+    <a href="residents.html">Residents</a>
+    <a href="appoint-admin.html">Appoint Admin</a>
+    <a href="manage-admin.html">Manage Admin</a>
+    <a href="appointments.html" class="active">Appointments</a>
+    <a href="reports.html">Reports</a>
+    <a href="../../backend/user/logout.php" class="logout-link">Logout</a>
+
+  </div>
+
+  <!-- MAIN SECTION -->
+
+  <main class="main-section">
+    <div class="request-header">
+      <h2>Admin Appointments</h2>
+      <p>Cancel awaiting-proof appointments and review uploaded proofs.</p>
+    </div>
+
+    <section class="appointments-section" aria-labelledby="appointmentsHeading">
+      <div class="appointments-heading">
+        <div>
+          <h3 id="appointmentsHeading">Appointments</h3>
+          <p>Cancel awaiting-proof appointments and review uploaded proofs.</p>
+        </div>
+      </div>
+      <div class="appointments-filter">
+        <label for="appointmentStatusFilter">Show</label>
+        <select id="appointmentStatusFilter">
+          <option value="all">All</option>
+          <option value="awaiting_proof">Awaiting proof</option>
+          <option value="pending">Pending review</option>
+        </select>
+      </div>
+      <div class="request-table-container">
+        <table class="request-table">
+          <thead>
+            <tr>
+              <th>Appointment ID</th>
+              <th>Resident</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentsTableBody"></tbody>
+        </table>
+      </div>
+      <div class="appointments-pagination" aria-label="Appointment pagination">
+        <button type="button" class="secondary" id="previousAppointments" disabled>Previous</button>
+        <span id="appointmentsPageInfo">Loading appointments...</span>
+        <button type="button" id="nextAppointments" disabled>Next</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="message-dialog cancel-appointment-dialog" id="cancelAppointmentDialog" aria-labelledby="cancelAppointmentTitle">
+    <h2 id="cancelAppointmentTitle">Cancel appointment</h2>
+    <p id="cancelAppointmentSummary"></p>
+    <form id="cancelAppointmentForm" novalidate>
+      <input type="hidden" id="cancelAppointmentId" name="appointment_id" />
+      <label for="cancelAppointmentRemarks">Cancellation remarks</label>
+      <textarea id="cancelAppointmentRemarks" name="remarks" maxlength="500" required></textarea>
+      <p class="cancel-appointment-error" id="cancelAppointmentError" role="alert"></p>
+      <div class="manage-request-actions cancel-appointment-actions">
+        <button type="button" class="secondary" id="cancelAppointmentDismiss">Cancel</button>
+        <button type="submit" class="danger" id="cancelAppointmentSubmit">Cancel appointment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="message-dialog review-appointment-dialog" id="reviewAppointmentDialog" aria-labelledby="reviewAppointmentTitle">
+    <h2 id="reviewAppointmentTitle">Review uploaded proof</h2>
+    <p id="reviewAppointmentSummary"></p>
+    <p id="reviewAppointmentDate" class="review-appointment-date"></p>
+    <div class="review-appointment-documents proof-images" id="reviewAppointmentDocuments" aria-label="Private review documents"></div>
+    <form id="reviewAppointmentForm" novalidate>
+      <input type="hidden" id="reviewAppointmentId" name="appointment_id" />
+      <label for="reviewAppointmentRemarks">Review remarks</label>
+      <textarea id="reviewAppointmentRemarks" name="remarks" maxlength="500" required></textarea>
+      <p class="cancel-appointment-error" id="reviewAppointmentError" role="alert"></p>
+      <div class="manage-request-actions review-appointment-actions">
+        <button type="button" class="secondary" id="reviewAppointmentDismiss">Cancel</button>
+        <button type="button" class="danger" id="reviewAppointmentReject">Reject</button>
+        <button type="button" id="reviewAppointmentAccept">Accept</button>
+      </div>
+    </form>
+  </dialog>
+
+  
+
+
+</body>
+</html>

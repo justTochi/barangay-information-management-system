@@ -1,0 +1,87 @@
+[
+    {
+        "code": "01",
+        "name": "Region I (Ilocos Region)",
+        "psgc_code": "010000000"
+    },
+    {
+        "code": "02",
+        "name": "Region II (Cagayan Valley)",
+        "psgc_code": "020000000"
+    },
+    {
+        "code": "03",
+        "name": "Region III (Central Luzon)",
+        "psgc_code": "030000000"
+    },
+    {
+        "code": "04",
+        "name": "Region IV-A (CALABARZON)",
+        "psgc_code": "040000000"
+    },
+    {
+        "code": "05",
+        "name": "Region V (Bicol Region)",
+        "psgc_code": "050000000"
+    },
+    {
+        "code": "06",
+        "name": "Region VI (Western Visayas)",
+        "psgc_code": "060000000"
+    },
+    {
+        "code": "07",
+        "name": "Region VII (Central Visayas)",
+        "psgc_code": "070000000"
+    },
+    {
+        "code": "08",
+        "name": "Region VIII (Eastern Visayas)",
+        "psgc_code": "080000000"
+    },
+    {
+        "code": "09",
+        "name": "Region IX (Zamboanga Peninzula)",
+        "psgc_code": "090000000"
+    },
+    {
+        "code": "10",
+        "name": "Region X (Northern Mindanao)",
+        "psgc_code": "100000000"
+    },
+    {
+        "code": "11",
+        "name": "Region XI (Davao Region)",
+        "psgc_code": "110000000"
+    },
+    {
+        "code": "12",
+        "name": "Region XII (SOCCSKSARGEN)",
+        "psgc_code": "120000000"
+    },
+    {
+        "code": "13",
+        "name": "National Capital Region (NCR)",
+        "psgc_code": "130000000"
+    },
+    {
+        "code": "14",
+        "name": "Cordillera Administrative Region (CAR)",
+        "psgc_code": "140000000"
+    },
+    {
+        "code": "15",
+        "name": "Autonomous Region in Muslim Mindanao (ARMM)",
+        "psgc_code": "150000000"
+    },
+    {
+        "code": "16",
+        "name": "Region XIII (Caraga)",
+        "psgc_code": "160000000"
+    },
+    {
+        "code": "17",
+        "name": "Region IV-B (MIMAROPA)",
+        "psgc_code": "170000000"
+    }
+]

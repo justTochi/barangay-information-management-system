@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barangay Bonifacio Information Management System</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=74" />
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+    <script src="../assets/js/app-dialog.js?v=4"></script>
+  </head>
+
+  <body class="homepage dashboard-page">
+
+    <!-- USER NAVBAR -->
+    <nav class="navbar">
+      <a class="user-display profile-nav-link" href="my-profile.html" aria-label="Open My Profile">
+        <div class="user-profile">
+          U
+        </div>
+
+        <div class="user-info">
+          <span>Welcome,</span>
+          <strong>User</strong>
+        </div>
+      </a>
+
+      <div class="navbar-right">
+        <div class="notif-wrap">
+          <button type="button" id="notifBellBtn" class="notif-bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="notifPanel"><i class="fi fi-rr-bell" aria-hidden="true"></i><span class="notif-dot" id="notifDot" hidden></span></button>
+          <div id="notifPanel" class="notif-panel" role="dialog" aria-label="Notifications" hidden></div>
+        </div>
+        <details class="sidebar-toggle"><summary aria-controls="residentSidebar">Menu</summary></details>
+      </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="residentSidebar">
+      <div class="barangay-logo">
+        <img src="../assets/images/bimslogo.jpg" alt="Barangay Bonifacio Logo">
+        <span>Barangay Bonifacio</span>
+      </div>
+
+      <h3>Menu</h3>
+
+      <a href="user-dashboard.html" class="active">Dashboard</a>
+      <a href="document-request.html">Request Documents</a>
+      <a href="my-request.html">My Requests</a>
+      <a href="my-profile.html">My Profile</a>
+      <a href="../../backend/user/logout.php" class="logout-link">Logout</a>
+    </div>
+
+    <!-- MAIN SECTION -->
+    <main class="main-section">
+      <div class="dashboard-header">
+        <h1>Dashboard</h1>
+        <p id="dashboardWelcomeText">Welcome back! Here's an overview of your requests and activities.</p>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="dashboard-quick-actions">
+        <a href="document-request.html" class="quick-action-btn primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <line x1="12" y1="11" x2="12" y2="17"></line>
+            <line x1="9" y1="14" x2="15" y2="14"></line>
+          </svg>
+          Request a Document
+        </a>
+        <a href="my-request.html" class="quick-action-btn secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 11 12 14 22 4"></polyline>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          My Requests
+        </a>
+      </div>
+
+      <!-- DASHBOARD STAT CARDS (4 COLUMNS) -->
+      <div class="dashboard-grid">
+        <a href="my-request.html?status=pending" class="dashboard-card card-pending" title="View Pending Requests">
+          <h3>Pending</h3>
+          <h4 id="countPending">0</h4>
+          <p>Waiting for review</p>
+        </a>
+
+        <a href="my-request.html?status=approved" class="dashboard-card card-in-process" title="View In Process Requests">
+          <h3>In Process</h3>
+          <h4 id="countInProcess">0</h4>
+          <p>Being processed by the barangay</p>
+        </a>
+
+        <a href="my-request.html?status=completed" class="dashboard-card card-completed" title="View Completed Requests">
+          <h3>Completed</h3>
+          <h4 id="countCompleted">0</h4>
+          <p>Finished requests</p>
+        </a>
+
+        <a href="my-request.html?status=rejected" class="dashboard-card card-rejected" title="View Rejected Requests">
+          <h3>Rejected</h3>
+          <h4 id="countRejected">0</h4>
+          <p>Needs your attention</p>
+        </a>
+      </div>
+
+      <!-- DASHBOARD CONTENT -->
+      <div class="dashboard-content">
+
+        <!-- RECENT REQUESTS -->
+        <div class="recent-requests">
+          <div class="section-header">
+            <div>
+              <h2 style="display: inline-block;">Recent Requests</h2>
+              <span class="total-requests-label" id="totalRequestsCount">0 requests in total</span>
+            </div>
+            <a href="my-request.html">View All &gt;</a>
+          </div>
+
+          <div class="request-table-container is-hidden" id="recentTableContainer">
+            <table class="request-table">
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Document</th>
+                  <th>Purpose</th>
+                  <th>Date Requested</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recentTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="dashboardStateContainer" class="table-state-box">
+            <div class="modal-spinner"></div>
+            <p>Loading your dashboard overview...</p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- DOCUMENT REQUEST DETAILS MODAL -->
+    <div class="doc-modal" id="docRequestModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="doc-modal-content">
+        <div class="doc-modal-header">
+          <h2 id="modalTitle">Document Request Details</h2>
+          <button type="button" class="close-modal" id="closeDocModal" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="doc-modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- CANCEL CONFIRM DIALOG -->
+    <dialog id="cancelRequestDialog" class="message-dialog">
+      <h2 id="cancelDialogTitle">Cancel this request?</h2>
+      <p id="cancelDialogMessage">Your request for this document will be cancelled. You can submit a new request later.</p>
+      <form method="dialog">
+        <button type="button" id="cancelDialogKeepBtn" class="secondary">Keep Request</button>
+        <button type="button" id="cancelDialogConfirmBtn" class="danger">Yes, Cancel Request</button>
+      </form>
+    </dialog>
+
+    <script src="js/script.js?v=17"></script>
+    <script src="js/request-modal.js?v=8"></script>
+    <script src="js/dashboard.js?v=5"></script>
+    <script src="js/notification-bell.js?v=3"></script>
+    <script src="js/appointment-notice.js?v=4"></script>
+    <script src="../admin/js/logout.js?v=2"></script>
+  </body>
+</html>

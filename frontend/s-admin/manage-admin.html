@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barangay Bonifacio Information Management System</title>
+  <link rel="stylesheet" href="css/admins.css?v=37" />
+  <link rel="stylesheet" href="../s-admin/css/style.css?v=6" />
+  <script src="../assets/js/app-dialog.js?v=4"></script>
+  <script src="../admin/js/logout.js?v=2" defer></script>
+  <script src="../assets/js/document-preview-viewer.js?v=12"></script>
+  <script src="js/superadmin-session.js?v=1" defer></script>
+  <script src="js/manage-admin.js?v=2" defer></script>
+</head>
+
+<body class="homepage">
+
+  <!-- NAVIGATION -->
+
+  <nav class="navbar">
+    <div class="admin-user">
+      <div class="admin-profile">
+        A
+      </div>
+
+      <div class="admin-user-info">
+        <span>Welcome,</span>
+        <strong>Admin</strong>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SIDEBAR -->
+
+  <div class="sidebar">
+
+    <div class="barangay-logo">
+      <img src="../assets/images/bimslogo.jpg" alt="Barangay Bonifacio Logo">
+      <span>Barangay Bonifacio</span>
+    </div>
+
+    <h3>Superadmin Menu</h3>
+
+    <a href="s-admin-dashboard.html">Dashboard</a>
+    <a href="residents.html">Residents</a>
+    <a href="appoint-admin.html">Appoint Admin</a>
+    <a href="manage-admin.html" class="active">Manage Admin</a>
+    <a href="appointments.html">Appointments</a>
+    <a href="reports.html">Reports</a>
+    <a href="../../backend/user/logout.php" class="logout-link">Logout</a>
+
+  </div>
+
+  <!-- MAIN SECTION -->
+
+  <main class="main-section">
+    <div class="request-header">
+      <h2>Manage Admins</h2>
+        <p>View and manage appointed admin accounts.</p>
+      </div>
+
+    <section class="manage-admin-section" aria-labelledby="manageAdminsHeading">
+      <h3 id="manageAdminsHeading">Appointed Admins</h3>
+      <div class="manage-admin-toolbar">
+        <label class="sr-only" for="manageAdminSearch">Search admins by name</label>
+        <input id="manageAdminSearch" type="search" placeholder="Search by name" autocomplete="off" />
+        <label for="manageAdminStateFilter">Status</label>
+        <select id="manageAdminStateFilter">
+          <option value="all">All</option>
+          <option value="active">Active</option>
+          <option value="deactivated">Deactivated</option>
+        </select>
+      </div>
+      <div class="request-table-container">
+        <table class="request-table manage-admin-table">
+          <thead>
+            <tr>
+              <th>Admin ID</th>
+              <th>Name</th>
+              <th>Date Appointed</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="manageAdminsTableBody"></tbody>
+        </table>
+      </div>
+      <div class="manage-admin-pagination" aria-label="Manage admin pagination">
+        <button type="button" class="secondary" id="previousManageAdmins" disabled>Previous</button>
+        <span id="manageAdminsPageInfo">Loading admins...</span>
+        <button type="button" id="nextManageAdmins" disabled>Next</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="message-dialog manage-admin-dialog" id="manageAdminDialog" aria-labelledby="manageAdminDialogTitle">
+    <div class="manage-admin-dialog-body">
+      <h2 id="manageAdminDialogTitle">Manage admin</h2>
+      <p id="manageAdminName"></p>
+      <dl class="manage-admin-details">
+        <div><dt>Login email</dt><dd id="manageAdminEmail"></dd></div>
+        <div><dt>Date appointed</dt><dd id="manageAdminDate"></dd></div>
+        <div><dt>Status</dt><dd><span id="manageAdminStatus" class="status"></span></dd></div>
+      </dl>
+      <div class="proof-images manage-admin-proof" id="manageAdminProof" aria-label="Appointment proof"></div>
+      <form id="manageAdminForm" novalidate>
+        <input type="hidden" id="manageAdminAppointmentId" name="appointment_id" />
+        <label for="manageAdminRemarks">Remarks</label>
+        <textarea id="manageAdminRemarks" name="remarks" rows="4" maxlength="500" required></textarea>
+        <p class="manage-admin-error" id="manageAdminError" role="alert"></p>
+      </form>
+    </div>
+    <div class="manage-request-actions manage-admin-actions">
+      <button type="button" class="secondary" id="manageAdminCancel">Cancel</button>
+      <button type="button" id="manageAdminActivate" hidden>Activate</button>
+      <button type="button" class="danger" id="manageAdminDeactivate" hidden>Deactivate</button>
+      <button type="button" class="danger" id="manageAdminRemove">Remove admin</button>
+    </div>
+  </dialog>
+</body>
+</html>

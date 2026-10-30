@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Residents Management - Barangay Bonifacio</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=74" />
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+    <link rel="stylesheet" href="css/residents.css?v=6" />
+    <link rel="stylesheet" href="css/admin-notifications.css?v=9" />
+    <script src="../assets/js/app-dialog.js?v=4"></script>
+  </head>
+  <body class="homepage">
+    <nav class="navbar">
+      <div class="admin-user">
+        <div class="admin-profile">A</div>
+        <div class="admin-user-info">
+          <span>Welcome,</span>
+          <strong>Admin</strong>
+        </div>
+      </div>
+      <div class="navbar-right">
+        <div class="notif-wrap" data-notification-mode="admin">
+          <button type="button" id="notifBellBtn" class="notif-bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="notifPanel"><i class="fi fi-rr-bell" aria-hidden="true"></i><span class="notif-dot" id="notifDot" hidden></span></button>
+          <div id="notifPanel" class="notif-panel" role="dialog" aria-label="Notifications" hidden></div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar">
+      <div class="barangay-logo">
+        <img src="../assets/images/bimslogo.jpg" alt="Barangay Bonifacio Logo" />
+        <span>Barangay Bonifacio</span>
+      </div>
+      <h3>Admin Menu</h3>
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="residents.html" class="active">Residents</a>
+      <a href="admin-docsreq.html">Request Documents</a>
+      <a href="request-history.html">Requests History</a>
+      <a href="user-verification.html">Verify User</a>
+      <a href="../../backend/user/logout.php" class="logout-link">Logout</a>
+    </div>
+
+    <main class="main-section residents-page">
+      <div class="request-header">
+        <h2>Residents Management</h2>
+        <p>View and search registered barangay residents.</p>
+      </div>
+
+      <section class="residents-panel" aria-label="Registered residents">
+        <div class="residents-panel-heading">
+          <span id="residentTotal" class="resident-total">0 residents</span>
+        </div>
+
+        <form id="residentFilters" class="residents-toolbar filters">
+          <label class="resident-search">
+            <span class="sr-only">Search residents</span>
+            <input id="residentSearch" type="search" placeholder="Search by name, ID, phone, email, or address" />
+          </label>
+          <label>
+            <span class="sr-only">Filter by resident type</span>
+            <select id="residentType">
+              <option value="">All resident types</option>
+              <option value="new">New</option>
+              <option value="permanent">Permanent</option>
+              <option value="temporary">Temporary</option>
+              <option value="boarding">Boarding</option>
+            </select>
+          </label>
+          <button type="button" class="secondary" id="clearResidentFilters">Reset Filter</button>
+        </form>
+
+        <div id="residentStatus" class="resident-status" role="status" aria-live="polite"></div>
+        <div class="residents-table-container">
+          <table class="request-table residents-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Resident</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Phone</th>
+                <th>Resident Type</th>
+                <th>Account Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="residentsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="residents-pagination" aria-label="Resident list pagination">
+          <button type="button" class="secondary" id="previousResidents">Previous</button>
+          <span id="residentPageSummary">Page 1 of 1</span>
+          <button type="button" id="nextResidents">Next</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="residentDetailsDialog" class="residents-details-dialog" hidden>
+      <div class="resident-dialog-heading">
+        <div>
+          <h2>Resident Details</h2>
+          <p id="residentDialogName">Resident information</p>
+        </div>
+        <button type="button" class="dialog-close" id="closeResidentDetails" aria-label="Close resident details">&times;</button>
+      </div>
+      <div id="residentDetailsContent" class="resident-details-content"></div>
+    </dialog>
+
+    <!-- DOCUMENT IMAGE VIEWER -->
+    <dialog class="document-viewer" id="documentViewer">
+      <div class="document-viewer-content">
+        <div class="document-viewer-header">
+          <h3 id="documentViewerTitle">Supporting Document</h3>
+          <button
+            type="button"
+            class="close-document-viewer"
+            id="closeDocumentViewer"
+            aria-label="Close document viewer"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="document-image-container" id="documentImageContainer">
+          <img id="documentViewerImage" src="" alt="Supporting Document" />
+          <p id="documentViewerState" class="document-viewer-state" hidden></p>
+        </div>
+
+        <div class="document-viewer-controls">
+          <button type="button" id="zoomOut">−</button>
+          <span id="zoomLevel">100%</span>
+          <button type="button" id="zoomIn">+</button>
+          <button type="button" id="resetZoom">Reset</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="js/logout.js?v=2"></script>
+    <script src="js/residents.js?v=4"></script>
+    <script src="../user/js/notification-bell.js?v=3"></script>
+    <script src="js/admin-badges.js?v=1"></script>
+  </body>
+</html>

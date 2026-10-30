@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify User - Barangay Bonifacio</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=74" />
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+    <link rel="stylesheet" href="css/admin-notifications.css?v=9" />
+    <script src="../assets/js/app-dialog.js?v=4"></script>
+  </head>
+
+  <body class="homepage">
+    <nav class="navbar">
+      <div class="admin-user">
+        <div class="admin-profile">A</div>
+        <div class="admin-user-info">
+          <span>Welcome,</span>
+          <strong>Admin</strong>
+        </div>
+      </div>
+      <div class="navbar-right">
+        <div class="notif-wrap" data-notification-mode="admin">
+          <button type="button" id="notifBellBtn" class="notif-bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="notifPanel"><i class="fi fi-rr-bell" aria-hidden="true"></i><span class="notif-dot" id="notifDot" hidden></span></button>
+          <div id="notifPanel" class="notif-panel" role="dialog" aria-label="Notifications" hidden></div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar">
+      <div class="barangay-logo">
+        <img src="../assets/images/bimslogo.jpg" alt="Barangay Bonifacio Logo" />
+        <span>Barangay Bonifacio</span>
+      </div>
+
+      <h3>Admin Menu</h3>
+
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="residents.html">Residents</a>
+      <a href="admin-docsreq.html">Request Documents</a>
+      <a href="request-history.html">Requests History</a>
+      <a href="user-verification.html" class="active">Verify User</a>
+      <a href="../../backend/user/logout.php" class="logout-link">Logout</a>
+    </div>
+
+    <main class="verification-page">
+      <div class="verification-header">
+        <h2>Resident Applications</h2>
+        <p>
+          Review submitted resident applications and verify their information.
+        </p>
+      </div>
+
+      <div class="verification-table-container">
+        <table class="verification-table">
+          <thead>
+            <tr>
+              <th>Application ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Date Submitted</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="residentTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- RESIDENT INFORMATION MODAL -->
+    <div class="resident-modal" id="residentModal">
+      <div class="resident-modal-content">
+        <div class="resident-modal-header">
+          <div>
+            <h2>Resident Information</h2>
+            <p>Review the submitted resident application.</p>
+            <p id="residentResubmissionMeta" class="resubmission-meta" hidden></p>
+          </div>
+          <button type="button" class="close-modal" id="closeResidentModal">
+            &times;
+          </button>
+        </div>
+
+        <div class="resident-info">
+          <div class="info-row">
+            <div class="info-item">
+              <span>First Name</span>
+              <strong id="residentFirstName">-</strong>
+            </div>
+            <div class="info-item">
+              <span>Middle Name</span>
+              <strong id="residentMiddleName">-</strong>
+            </div>
+            <div class="info-item">
+              <span>Last Name</span>
+              <strong id="residentLastName">-</strong>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-item">
+              <span>Age</span>
+              <strong id="residentAge">-</strong>
+            </div>
+            <div class="info-item">
+              <span>Gender</span>
+              <strong id="residentGender">-</strong>
+            </div>
+            <div class="info-item">
+              <span>Birth Place</span>
+              <strong id="residentBirthPlace">-</strong>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-item">
+              <span>Resident Type</span>
+              <strong id="residentResidentType">-</strong>
+            </div>
+            <div class="info-item">
+              <span>Residing Since</span>
+              <strong id="residentResidingSince">-</strong>
+            </div>
+            <div class="info-item">
+              <span>Address</span>
+              <strong id="residentAddress">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-history-section" id="reviewHistorySection" hidden>
+          <h3>Previous Review History</h3>
+          <div id="reviewHistoryList"></div>
+        </div>
+
+        <div class="proof-section">
+          <h3>Submitted Proof</h3>
+
+          <div class="proof-images">
+            <div class="proof-box" id="proofDocumentBox">
+              <span>Proof of Residency</span>
+              <button
+                type="button"
+                class="proof-image document-viewer-trigger"
+                id="proofDocumentButton"
+                data-image=""
+                data-title="Proof of Residency"
+              >
+                <img id="proofDocumentImage" src="" alt="Proof of Residency" />
+              </button>
+            </div>
+
+            <div class="proof-box" id="idDocumentBox">
+              <span>Valid ID</span>
+              <button
+                type="button"
+                class="proof-image document-viewer-trigger"
+                id="idDocumentButton"
+                data-image=""
+                data-title="Valid ID"
+              >
+                <img id="idDocumentImage" src="" alt="Valid ID" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="resident-modal-actions">
+          <button type="button" class="reject-button" id="rejectResident">
+            Reject
+          </button>
+          <button type="button" class="approve-button" id="approveResident">
+            Approve
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOCUMENT IMAGE VIEWER -->
+    <div class="document-viewer" id="documentViewer">
+      <div class="document-viewer-content">
+        <div class="document-viewer-header">
+          <h3 id="documentViewerTitle">Supporting Document</h3>
+          <button
+            type="button"
+            class="close-document-viewer"
+            id="closeDocumentViewer"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="document-image-container" id="documentImageContainer">
+          <img id="documentViewerImage" src="" alt="Supporting Document" />
+          <p id="documentViewerState" class="document-viewer-state" hidden></p>
+        </div>
+
+        <div class="document-viewer-controls">
+          <button type="button" id="zoomOut">−</button>
+          <span id="zoomLevel">100%</span>
+          <button type="button" id="zoomIn">+</button>
+          <button type="button" id="resetZoom">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- REJECT REASON MODAL -->
+    <div class="reject-modal" id="rejectModal">
+      <div class="reject-modal-content">
+        <div class="reject-modal-header">
+          <div>
+            <h2>Reject Application</h2>
+            <p>
+              Please provide the reason for rejecting this resident application.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="close-reject-modal"
+            id="closeRejectModal"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="reject-form">
+          <label for="rejectReason">Reason for Rejection</label>
+          <select id="rejectReason">
+            <option value="" disabled selected hidden>Select a reason</option>
+            <option value="Expired ID">Expired ID</option>
+            <option value="Invalid ID">Invalid ID</option>
+            <option value="Unclear or blurry ID">Unclear or blurry ID</option>
+            <option value="Incomplete information">
+              Incomplete information
+            </option>
+            <option value="Address does not match">
+              Address does not match
+            </option>
+            <option value="Invalid proof of residency">
+              Invalid proof of residency
+            </option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label for="rejectDescription">Description</label>
+          <textarea
+            id="rejectDescription"
+            placeholder="Enter additional details about the rejection..."
+            rows="5"
+          ></textarea>
+        </div>
+
+        <div class="reject-modal-actions">
+          <button type="button" class="cancel-reject" id="cancelReject">
+            Cancel
+          </button>
+          <button type="button" class="confirm-reject" id="confirmReject">
+            Confirm Rejection
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MESSAGE DIALOG -->
+    <dialog id="messageDialog" class="message-dialog">
+      <h2 id="messageDialogTitle"></h2>
+      <p id="messageDialogText"></p>
+
+      <form method="dialog">
+        <button>OK</button>
+      </form>
+    </dialog>
+
+    <!-- CONFIRM DIALOG -->
+    <dialog id="confirmDialog" class="message-dialog">
+      <h2 id="confirmDialogTitle"></h2>
+      <p id="confirmDialogText"></p>
+
+      <form method="dialog">
+        <button value="cancel" class="secondary">Cancel</button>
+        <button value="confirm" id="confirmDialogYes">Yes</button>
+      </form>
+    </dialog>
+
+    <script src="js/logout.js?v=2"></script>
+    <script src="js/user-verification.js?v=6"></script>
+    <script src="../user/js/notification-bell.js?v=3"></script>
+    <script src="js/admin-badges.js?v=1"></script>
+  </body>
+</html>

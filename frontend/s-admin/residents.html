@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Residents Management - Barangay Bonifacio</title>
+    <link rel="stylesheet" href="../s-admin/css/admins.css?v=37" />
+    <link rel="stylesheet" href="../s-admin/css/style.css?v=6" />
+    <script src="../assets/js/app-dialog.js?v=4"></script>
+    <script src="../admin/js/logout.js?v=2" defer></script>
+    <script src="../assets/js/resident-form-options.js?v=2"></script>
+    <script src="../assets/js/document-preview-viewer.js?v=12"></script>
+    <script src="js/superadmin-session.js?v=1" defer></script>
+    <script src="js/residents.js?v=6" defer></script>
+  </head>
+  <body class="homepage">
+    <nav class="navbar">
+      <div class="admin-user">
+        <div class="admin-profile">A</div>
+        <div class="admin-user-info">
+          <span>Welcome,</span>
+          <strong>Admin</strong>
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar">
+      <div class="barangay-logo">
+        <img src="../assets/images/bimslogo.jpg" alt="Barangay Bonifacio Logo" />
+        <span>Barangay Bonifacio</span>
+      </div>
+      <h3>Superadmin Menu</h3>
+      <a href="s-admin-dashboard.html">Dashboard</a>
+      <a href="residents.html" class="active">Residents</a>
+      <a href="appoint-admin.html">Appoint Admin</a>
+      <a href="manage-admin.html">Manage Admin</a>
+      <a href="appointments.html">Appointments</a>
+      <a href="reports.html">Reports</a>
+      <a href="../../backend/user/logout.php" class="logout-link">Logout</a>
+    </div>
+
+    <main class="main-section residents-page">
+      <div class="request-header">
+        <h2>Residents</h2>
+        <p>View and manage registered barangay residents.</p>
+      </div>
+
+      <section class="residents-panel" aria-label="Registered residents">
+        <div class="residents-panel-heading">
+          <span id="residentTotal" class="resident-total">0 residents</span>
+        </div>
+
+        <form id="residentFilters" class="residents-toolbar filters">
+          <label class="resident-search">
+            <span class="sr-only">Search residents</span>
+            <input id="residentSearch" type="search" placeholder="Search by name, ID, phone, email, or address" />
+          </label>
+          <label>
+            <span class="sr-only">Filter by resident type</span>
+            <select id="residentType">
+              <option value="">All resident types</option>
+              <option value="new">New</option>
+              <option value="permanent">Permanent</option>
+              <option value="temporary">Temporary</option>
+              <option value="boarding">Boarding</option>
+            </select>
+          </label>
+          <button type="button" class="secondary" id="clearResidentFilters">Reset Filter</button>
+        </form>
+
+        <div id="residentStatus" class="resident-status" role="status" aria-live="polite"></div>
+        <div class="residents-table-container">
+          <table class="request-table residents-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Resident</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Phone</th>
+                <th>Resident Type</th>
+                <th>Account Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="residentsTableBody">
+            </tbody>
+          </table>
+        </div>
+
+        <div class="residents-pagination" aria-label="Resident list pagination">
+          <button type="button" class="secondary" id="previousResidents">Previous</button>
+          <span id="residentPageSummary">Page 1 of 1</span>
+          <button type="button" id="nextResidents">Next</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="residentDetailsDialog" class="message-dialog manage-resident-dialog" aria-labelledby="residentDialogTitle">
+      <div class="resident-dialog-heading">
+        <div>
+          <h2 id="residentDialogTitle">Manage Resident</h2>
+          <p id="residentDialogName">Resident information</p>
+        </div>
+        <button type="button" class="dialog-close" id="closeResidentDetails" aria-label="Close resident details">&times;</button>
+      </div>
+      <form id="residentDetailsForm" class="resident-details-content" novalidate>
+        <input type="hidden" id="residentId" name="resident_id" />
+        <input type="hidden" id="residentVersion" name="version" />
+        <fieldset class="resident-detail-section">
+          <legend class="sr-only">Personal</legend>
+          <h3 class="manage-resident-section-heading">Personal</h3>
+          <p id="residentEditNotice" class="resident-edit-notice" role="status"></p>
+          <div class="manage-resident-grid">
+            <label>First name<input id="residentFirstName" name="first_name" maxlength="50" required /></label>
+            <label>Middle name<input id="residentMiddleName" name="middle_name" maxlength="50" /></label>
+            <label>Last name<input id="residentLastName" name="last_name" maxlength="50" required /></label>
+            <label>Suffix<input id="residentSuffix" name="suffix" maxlength="10" /></label>
+            <label>Birth date<input id="residentBirthDate" name="birth_date" type="date" required /></label>
+            <label>Birth place<input id="residentBirthPlace" name="birth_place" readonly /></label>
+            <label>Gender<select id="residentGender" name="gender" data-gender-options required></select></label>
+            <label>Civil status<select id="residentCivilStatus" name="civil_status" required>
+              <option value="" disabled selected hidden>Select civil status</option><option value="single">Single</option><option value="married">Married</option><option value="widowed">Widowed</option><option value="separated">Separated</option>
+            </select></label>
+          </div>
+        </fieldset>
+        <fieldset class="resident-detail-section">
+          <legend class="sr-only">Contact and address</legend>
+          <h3 class="manage-resident-section-heading">Contact and address</h3>
+          <div class="manage-resident-grid">
+            <label>Phone number<input id="residentPhone" name="phone_number" inputmode="numeric" maxlength="11" required /></label>
+            <label>Purok<input id="residentPurok" name="purok" maxlength="100" required /></label>
+            <label>House number<input id="residentHouseNumber" name="house_number" maxlength="100" required /></label>
+            <label class="manage-resident-full">Address details (Optional)<input id="residentAddress" name="address" maxlength="255" placeholder="Street, block, lot, or subdivision" /></label>
+            <p id="residentAddressContext" class="manage-resident-context manage-resident-full"></p>
+          </div>
+        </fieldset>
+        <fieldset class="resident-detail-section">
+          <legend class="sr-only">Residency</legend>
+          <h3 class="manage-resident-section-heading">Residency</h3>
+          <div class="manage-resident-grid">
+            <label>Residing since<input id="residentResidingSince" name="residing_since" type="date" required /></label>
+            <label>Resident type<select id="residentTypeField" name="resident_type" required><option value="new">New</option><option value="permanent">Permanent</option><option value="temporary">Temporary</option><option value="boarding">Boarding</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset class="resident-detail-section">
+          <legend class="sr-only">Account</legend>
+          <h3 class="manage-resident-section-heading">Account</h3>
+          <div class="manage-resident-grid">
+            <label>Email<input id="residentEmail" name="email" type="email" maxlength="100" required /></label>
+            <div class="resident-readonly-field"><span>Account status</span><strong id="residentAccountStatus">No account</strong></div>
+          </div>
+        </fieldset>
+        <section class="resident-detail-section proof-section" aria-labelledby="residentDocumentsTitle">
+          <h3 id="residentDocumentsTitle" class="manage-resident-section-heading">Documents</h3>
+          <div class="proof-images" id="residentDocuments"></div>
+        </section>
+        <p id="residentFormError" class="resident-form-error" role="alert"></p>
+      </form>
+      <div class="manage-resident-actions">
+        <button type="button" class="secondary" id="closeResidentDetailsFooter">Close</button>
+        <button type="button" id="editResidentDetails">Edit</button>
+        <button type="button" class="secondary" id="cancelResidentDetails" hidden>Cancel</button>
+        <button type="submit" form="residentDetailsForm" id="saveResidentDetails" hidden>Save changes</button>
+      </div>
+    </dialog>
+
+  </body>
+</html>

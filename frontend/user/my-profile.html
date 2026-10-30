@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile | Barangay Bonifacio Information Management System</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=74" />
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+    <script src="../assets/js/app-dialog.js?v=4"></script>
+    <script src="../assets/js/password-validation.js?v=1"></script>
+    <script src="../assets/js/resident-form-options.js?v=2"></script>
+    <script src="../assets/js/required-indicators.js?v=3"></script>
+  </head>
+  <body class="homepage profile-page">
+    <nav class="navbar">
+      <a class="user-display profile-nav-link" href="my-profile.html" aria-label="Open My Profile"><div class="user-profile">U</div><div class="user-info"><span>Welcome,</span><strong>User</strong></div></a>
+      <div class="navbar-right"><div class="notif-wrap"><button type="button" id="notifBellBtn" class="notif-bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="notifPanel"><i class="fi fi-rr-bell" aria-hidden="true"></i><span class="notif-dot" id="notifDot" hidden></span></button><div id="notifPanel" class="notif-panel" role="dialog" aria-label="Notifications" hidden></div></div><details class="sidebar-toggle"><summary aria-controls="residentSidebar">Menu</summary></details></div>
+    </nav>
+    <div class="sidebar" id="residentSidebar">
+      <div class="barangay-logo"><img src="../assets/images/bimslogo.jpg" alt="Barangay Bonifacio Logo"><span>Barangay Bonifacio</span></div>
+      <h3>Menu</h3><a href="user-dashboard.html">Dashboard</a><a href="document-request.html">Request Documents</a><a href="my-request.html">My Requests</a><a href="my-profile.html" class="active" aria-current="page">My Profile</a><a href="../../backend/user/logout.php" class="logout-link">Logout</a>
+    </div>
+    <main class="main-section profile-main">
+      <div class="request-header"><h2>My Profile</h2><p>View and update your personal information.</p></div>
+      <div id="profileState" class="profile-state" role="status">Loading your profile...</div>
+      <div id="profileContent" class="profile-content" hidden>
+        <section class="profile-card profile-summary" aria-labelledby="profileFullName"><div class="profile-summary-details"><div id="profileAvatar" class="profile-avatar" aria-hidden="true">U</div><div class="profile-summary-copy"><p id="profileFullName" class="profile-summary-name">Resident</p><p id="profileEmail">&mdash;</p><span class="profile-badge">Verified</span></div><div class="profile-info-wrap"><button type="button" class="profile-info-btn" id="profileInfoBtn" aria-describedby="profileInfoTip" aria-label="Profile editing information"><i class="fi fi-rr-info" aria-hidden="true"></i></button><div class="profile-info-tip" id="profileInfoTip" role="tooltip"><h3>Before you edit</h3><p>You cannot change your information while you have a pending or In Process document request.</p><p>To update or change your personal information, visit the Barangay information desk.</p><p>For civil status changes, bring your marriage certificate.</p><p>For incorrect personal information, bring your birth certificate.</p></div></div></div></section>
+        <p id="profileEditNotice" class="profile-note profile-edit-notice" role="status" hidden></p>
+        <div class="profile-layout">
+          <div class="profile-col-main">
+          <form id="profilePersonalForm" class="profile-left" novalidate>
+            <section class="profile-card profile-information" aria-labelledby="profileInformationTitle">
+              <div class="profile-card-header"><div><h2 id="profileInformationTitle">Personal Information</h2><p>Manage your personal details.</p></div><button type="button" class="profile-edit-btn" id="profilePersonalEditBtn">Edit</button></div>
+              <p class="profile-note profile-required-note"><span class="required-marker" aria-hidden="true">*</span> Required</p>
+              <div class="profile-field-grid">
+                <label class="profile-field">First name<input id="profileFirstName" name="first_name" autocomplete="given-name" required readonly disabled aria-describedby="profileFirstNameError"><span id="profileFirstNameError" class="profile-error"></span></label>
+                <label class="profile-field">Middle name<input id="profileMiddleName" name="middle_name" autocomplete="additional-name" readonly disabled aria-describedby="profileMiddleNameError"><span id="profileMiddleNameError" class="profile-error"></span></label>
+                <label class="profile-field">Last name<input id="profileLastName" name="last_name" autocomplete="family-name" required readonly disabled aria-describedby="profileLastNameError"><span id="profileLastNameError" class="profile-error"></span></label>
+                <label class="profile-field">Suffix<input id="profileSuffix" name="suffix" autocomplete="honorific-suffix" readonly disabled aria-describedby="profileSuffixError"><span id="profileSuffixError" class="profile-error"></span></label>
+                <label class="profile-field">Birth date<input id="profileBirthDate" name="birth_date" type="date" required readonly disabled aria-describedby="profileBirthDateError"><span id="profileBirthDateError" class="profile-error"></span></label>
+                <label class="profile-field">Birth place<input id="profileBirthPlace" name="birth_place" required readonly disabled aria-describedby="profileBirthPlaceError"><span id="profileBirthPlaceError" class="profile-error"></span></label>
+                <label class="profile-field">Gender<select id="profileGender" name="gender" data-gender-options required disabled aria-describedby="profileGenderError"></select><span id="profileGenderError" class="profile-error"></span></label>
+                <label class="profile-field">Civil status<select id="profileCivilStatus" name="civil_status" required disabled aria-describedby="profileCivilStatusError"><option value="" disabled selected hidden>Select civil status</option><option value="Single">Single</option><option value="Married">Married</option><option value="Widowed">Widowed</option><option value="Separated">Separated</option></select><span id="profileCivilStatusError" class="profile-error"></span></label>
+              </div>
+              <div class="profile-actions" id="profilePersonalActions" hidden><button type="button" class="profile-cancel-btn" id="profilePersonalCancelBtn">Cancel</button><button type="submit" class="profile-save-btn" id="profilePersonalSaveBtn">Save changes</button></div>
+            </section>
+          </form>
+          <form id="profileContactForm" class="profile-left" novalidate>
+            <section class="profile-card profile-contact-information" aria-labelledby="profileContactTitle">
+              <div class="profile-card-header"><div><h2 id="profileContactTitle">Contact Information</h2><p>Manage your contact details.</p></div><button type="button" class="profile-edit-btn" id="profileContactEditBtn">Edit</button></div>
+              <div class="profile-contact-grid"><label class="profile-field">Phone number<input id="profilePhone" name="phone_number" inputmode="numeric" autocomplete="tel" pattern="09[0-9]{9}" required disabled aria-describedby="profilePhoneError"><span id="profilePhoneError" class="profile-error"></span></label><div class="profile-email-row" id="profileEmailChangeRow"><label class="profile-field profile-email-field">Email address<input id="profileEmailField" type="email" readonly disabled autocomplete="email"></label><button type="button" id="changeEmailBtn" class="profile-link-btn" hidden>Change email</button></div></div>
+              <div class="profile-actions" id="profileContactActions" hidden><button type="button" class="profile-cancel-btn" id="profileContactCancelBtn">Cancel</button><button type="submit" class="profile-save-btn" id="profileContactSaveBtn">Save changes</button></div>
+            </section>
+          </form>
+          <form id="profileAddressForm" class="profile-left" novalidate>
+            <section class="profile-card profile-address-information" aria-labelledby="profileAddressTitle">
+              <div class="profile-card-header"><div><h2 id="profileAddressTitle">Residential Address</h2><p>Manage your address details.</p></div><button type="button" class="profile-edit-btn" id="profileAddressEditBtn">Edit</button></div>
+              <p id="profileLegacyAddress" class="profile-note" hidden><strong>Existing address (read-only):</strong> <span></span></p><div id="profileAddressFields" class="profile-field-grid"><label class="profile-field">Country<input id="profileCountry" name="country" readonly disabled required></label><label class="profile-field">Province / district<input id="profileProvince" name="province" readonly disabled required></label><label class="profile-field">City / municipality<input id="profileCityMunicipality" name="city_municipality" readonly disabled required></label><label class="profile-field">Barangay<input id="profileBarangay" name="barangay" readonly disabled required></label><label class="profile-field">ZIP code<input id="profileZipCode" name="zip_code" readonly disabled required></label><label class="profile-field">Purok<input id="profilePurok" name="purok" required readonly disabled aria-describedby="profilePurokError"><span id="profilePurokError" class="profile-error"></span></label><label class="profile-field">House number<input id="profileHouseNumber" name="house_number" required readonly disabled aria-describedby="profileHouseNumberError"><span id="profileHouseNumberError" class="profile-error"></span></label></div>
+              <div class="profile-actions" id="profileAddressActions" hidden><button type="button" class="profile-cancel-btn" id="profileAddressCancelBtn">Cancel</button><button type="submit" class="profile-save-btn" id="profileAddressSaveBtn">Save changes</button></div>
+            </section>
+          </form>
+          </div>
+          <aside class="profile-col-side profile-right">
+            <section class="profile-card" aria-labelledby="residencyTitle"><div class="profile-card-header"><div><h2 id="residencyTitle">Residency</h2><p>These records can only be changed at the barangay hall.</p></div></div><div class="profile-readonly-grid"><div><span>Resident type</span><strong id="profileResidentType">&mdash;</strong></div><div><span>Residing since</span><strong id="profileResidingSince">&mdash;</strong></div><div><span>Length of residency</span><strong id="profileLength">&mdash;</strong></div><div><span>Account status</span><strong id="profileAccountStatus">&mdash;</strong></div><div><span>Member since</span><strong id="profileMemberSince">&mdash;</strong></div></div><p class="profile-note">To change this, please visit the barangay hall.</p></section>
+            <section class="profile-card profile-security" aria-labelledby="securityTitle"><div class="profile-security-copy"><h2 id="securityTitle">Security</h2><p>Protect your account with a strong password.</p><span class="profile-note">Use 8&ndash;20 characters with uppercase, lowercase, a number, and a special character.</span></div><button type="button" id="changePasswordBtn" class="profile-edit-btn">Change password</button></section>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <script src="../assets/js/verify-dialog.js?v=7"></script><script src="js/profile.js?v=21"></script><script src="js/notification-bell.js?v=3"></script><script src="js/appointment-notice.js?v=4"></script><script src="../admin/js/logout.js?v=2"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+first-name -> Firstname
+middle-name -> Middlename
+last-name -> Lastname
+suffix -> Suffix
+birth-date -> Birthdate
+gender -> Gender
+civil-status -> Civilstatus
+email -> Email
+phone -> Phone
+house-number -> Housenumber
+street -> Street
+purok -> Purok
+proof-of-residency -> Proofofresidency
+identification-card -> Identificationcard
+username -> Username
+password -> Password
+confirm-password -> Confirmpassword

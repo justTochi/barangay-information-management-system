@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barangay Bonifacio Information Management System</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=74" />
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+    <script src="../assets/js/app-dialog.js?v=4"></script>
+  </head>
+
+<body class="homepage document-request-page">
+
+    <!-- USER NAVBAR -->
+    <nav class="navbar">
+      <a class="user-display profile-nav-link" href="my-profile.html" aria-label="Open My Profile">
+        <div class="user-profile">
+          U
+        </div>
+
+        <div class="user-info">
+          <span>Welcome,</span>
+          <strong>User</strong>
+        </div>
+      </a>
+
+      <div class="navbar-right">
+        <div class="notif-wrap">
+          <button type="button" id="notifBellBtn" class="notif-bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="notifPanel"><i class="fi fi-rr-bell" aria-hidden="true"></i><span class="notif-dot" id="notifDot" hidden></span></button>
+          <div id="notifPanel" class="notif-panel" role="dialog" aria-label="Notifications" hidden></div>
+        </div>
+        <details class="sidebar-toggle"><summary aria-controls="residentSidebar">Menu</summary></details>
+      </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="residentSidebar">
+      <div class="barangay-logo">
+        <img src="../assets/images/bimslogo.jpg" alt="Barangay Bonifacio Logo">
+        <span>Barangay Bonifacio</span>
+      </div>
+
+      <h3>Menu</h3>
+
+      <a href="user-dashboard.html">Dashboard</a>
+      <a href="document-request.html" class="active">Request Documents</a>
+      <a href="my-request.html">My Requests</a>
+      <a href="my-profile.html">My Profile</a>
+      <a href="../../backend/user/logout.php" class="logout-link">Logout</a>
+    </div>
+
+    <!-- MAIN SECTION -->
+    <main class="main-section">
+      <div class="request-header">
+        <h2>Request Documents</h2>
+        <p>Select a document that you want to request.</p>
+      </div>
+
+      <div class="document-grid">
+        <div class="document-card" data-document="Barangay Clearance">
+          <h3>Barangay Clearance</h3>
+          <div class="document-card__content">
+            <p>An official document commonly required for employment, applications, and other transactions.</p>
+            <div class="card-status-badge is-hidden"></div>
+          </div>
+          <div class="document-buttons">
+            <button type="button" class="request-doc-btn" data-document="Barangay Clearance">Request</button>
+            <button type="button" class="view-button" data-document="Barangay Clearance">View My Request</button>
+          </div>
+        </div>
+
+        <div class="document-card" data-document="Certificate of Residency">
+          <h3>Certificate of Residency</h3>
+          <div class="document-card__content">
+            <p>A certificate confirming that you are a resident of Barangay Bonifacio.</p>
+            <div class="card-status-badge is-hidden"></div>
+          </div>
+          <div class="document-buttons">
+            <button type="button" class="request-doc-btn" data-document="Certificate of Residency">Request</button>
+            <button type="button" class="view-button" data-document="Certificate of Residency">View My Request</button>
+          </div>
+        </div>
+
+        <div class="document-card" data-document="Barangay Certificate of Indigency">
+          <h3>Barangay Certificate of Indigency</h3>
+          <div class="document-card__content">
+            <p>A certificate for residents who need to establish their indigency status for assistance and other purposes.</p>
+            <div class="card-status-badge is-hidden"></div>
+          </div>
+          <div class="document-buttons">
+            <button type="button" class="request-doc-btn" data-document="Barangay Certificate of Indigency">Request</button>
+            <button type="button" class="view-button" data-document="Barangay Certificate of Indigency">View My Request</button>
+          </div>
+        </div>
+
+        <div class="document-card" data-document="First-Time Job Seeker Certificate">
+          <h3>First-Time Job Seeker Certificate</h3>
+          <div class="document-card__content">
+            <p>A certificate for eligible first-time job seekers applying for employment-related requirements.</p>
+            <div class="card-status-badge is-hidden"></div>
+          </div>
+          <div class="document-buttons">
+            <button type="button" class="request-doc-btn" data-document="First-Time Job Seeker Certificate">Request</button>
+            <button type="button" class="view-button" data-document="First-Time Job Seeker Certificate">View My Request</button>
+          </div>
+        </div>
+
+        <div class="document-card" data-document="Certificate of Good Moral">
+          <h3>Certificate of Good Moral</h3>
+          <div class="document-card__content">
+            <p>A certificate regarding a resident's good conduct within the barangay.</p>
+            <div class="card-status-badge is-hidden"></div>
+          </div>
+          <div class="document-buttons">
+            <button type="button" class="request-doc-btn" data-document="Certificate of Good Moral">Request</button>
+            <button type="button" class="view-button" data-document="Certificate of Good Moral">View My Request</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    
+    <!-- REQUEST MODAL -->
+    <div class="request-modal" id="requestModal">
+      <div class="request-modal-content">
+        <div class="modal-header">
+          <div>
+            <h2>Request Document</h2>
+            <p>Fill out the information below.</p>
+          </div>
+          <button type="button" class="close-modal" onclick="closeRequestModal()">&times;</button>
+        </div>
+
+        <form id="requestForm">
+          <!-- DOCUMENT REQUESTED -->
+          <div class="form-group">
+            <label for="documentName">Document Requested<span class="label-translation">/ Hinihiling na Dokumento</span></label>
+            <input type="text" id="documentName" name="documentName" readonly>
+          </div>
+
+          <!-- PURPOSE -->
+          <div class="form-group">
+            <label for="purpose">Purpose <span class="label-translation">/ Layunin</span></label>
+            <select id="purpose" name="purpose" required>
+              <option value="" disabled selected hidden>Select purpose</option>
+              <option value="Employment">Employment</option>
+              <option value="School Requirement">School Requirement</option>
+              <option value="Government Requirement">Government Requirement</option>
+              <option value="Business">Business</option>
+              <option value="Personal">Personal</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- DESCRIPTION -->
+          <div class="form-group">
+            <label for="description">Description <span class="label-translation">/ Karagdagang Detalye</span></label>
+            <textarea id="description" name="description" placeholder="Enter additional details about your request..." rows="4" required></textarea>
+          </div>
+
+          <!-- MODAL BUTTONS -->
+          <div class="modal-buttons">
+            <button type="button" class="cancel-button" onclick="closeRequestModal()">Cancel</button>
+            <button type="submit" class="submit-button">Submit Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- DOCUMENT REQUEST DETAILS MODAL -->
+    <div class="doc-modal" id="docRequestModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="doc-modal-content">
+        <div class="doc-modal-header">
+          <h2 id="modalTitle">Document Request Details</h2>
+          <button type="button" class="close-modal" id="closeDocModal" aria-label="Close modal">&times;</button>
+        </div>
+
+        <!-- Modal Dynamic Body -->
+        <div class="doc-modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- NO REQUEST FOUND DIALOG -->
+    <dialog id="noRequestDialog" class="message-dialog">
+      <h2>No Request Found</h2>
+      <p id="noRequestMessage">You don't have any request for this document yet.</p>
+      <form method="dialog">
+        <button type="submit" value="ok" id="noRequestOkBtn">OK</button>
+      </form>
+    </dialog>
+
+    <!-- ACTIVE REQUEST DIALOG -->
+    <dialog id="activeRequestDialog" class="message-dialog">
+      <h2>Request Already Active</h2>
+      <p id="activeRequestMessage">You already have an active request for this document.</p>
+      <form method="dialog">
+        <button type="button" id="activeRequestViewBtn">View My Request</button>
+        <button type="button" id="activeRequestCloseBtn" class="secondary">Close</button>
+      </form>
+    </dialog>
+
+    <!-- CANCEL CONFIRM DIALOG -->
+    <dialog id="cancelRequestDialog" class="message-dialog">
+      <h2 id="cancelDialogTitle">Cancel this request?</h2>
+      <p id="cancelDialogMessage">Your request for this document will be cancelled. You can submit a new request later.</p>
+      <form method="dialog">
+        <button type="button" id="cancelDialogKeepBtn" class="secondary">Keep Request</button>
+        <button type="button" id="cancelDialogConfirmBtn" class="danger">Yes, Cancel Request</button>
+      </form>
+    </dialog>
+
+    <script>
+      // GET THE MODAL AND FORM ELEMENTS
+      const requestModal = document.getElementById("requestModal");
+      const requestForm = document.getElementById("requestForm");
+      const documentNameInput = document.getElementById("documentName");
+      const purposeInput = document.getElementById("purpose");
+      const descriptionInput = document.getElementById("description");
+
+      // OPEN THE MODAL FOR THE SELECTED DOCUMENT
+      function openRequestModal(documentName) {
+        requestForm.reset();
+        documentNameInput.value = documentName;
+        requestModal.classList.add("show");
+      }
+
+      // CLOSE THE MODAL AND RESET THE FORM
+      function closeRequestModal() {
+        requestModal.classList.remove("show");
+        requestForm.reset();
+      }
+
+      // HANDLE FORM SUBMISSION
+      requestForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const submitBtn = requestForm.querySelector(".submit-button");
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Submitting...";
+        }
+
+        const formData = new FormData(requestForm);
+
+        try {
+          const res = await fetch("../../backend/user/document-request.php", {
+            method: "POST",
+            body: formData
+          });
+
+          let data;
+          try {
+            data = await res.json();
+          } catch (jsonErr) {
+            throw new Error("Invalid response format from server.");
+          }
+
+          if (res.status === 401) {
+            await AppDialog.alert({
+              title: "Session expired",
+              message: data.message || "Your session has expired. Please log in again.",
+              type: "warning",
+            });
+            window.location.href = "login.html";
+            return;
+          }
+
+          if (res.status === 409) {
+            closeRequestModal();
+            if (typeof window.showActiveRequestDialog === "function") {
+              await window.showActiveRequestDialog(data.message, documentNameInput.value);
+            } else {
+              await AppDialog.alert({
+                title: "Request already active",
+                message: data.message || "You already have an active request for this document.",
+                type: "warning",
+              });
+            }
+            if (typeof window.refreshCardStatuses === "function") {
+              window.refreshCardStatuses();
+            }
+            return;
+          }
+
+          if (!res.ok || !data.success) {
+            await AppDialog.alert({
+              title: "Request failed",
+              message: data.message || "Failed to submit document request.",
+              type: "error",
+            });
+            return;
+          }
+
+          await AppDialog.alert({
+            title: "Request submitted",
+            message: data.message || ("Your request has been submitted successfully!\n\nDocument: " + documentNameInput.value),
+            type: "success",
+          });
+          closeRequestModal();
+          if (typeof window.refreshCardStatuses === "function") {
+            window.refreshCardStatuses();
+          }
+          window.location.href = "my-request.html";
+        } catch (err) {
+          console.error("Submission error:", err);
+          await AppDialog.alert({
+            title: "Submission error",
+            message: "Unable to submit request. Please check your network connection and ensure XAMPP Apache and MySQL are running.",
+            type: "error",
+          });
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Submit Request";
+          }
+        }
+      });
+
+      // CLOSE THE MODAL WHEN CLICKING OUTSIDE IT
+      window.addEventListener("click", function(event) {
+        if (event.target === requestModal) {
+          closeRequestModal();
+        }
+      });
+    </script>
+
+<script src="../assets/js/document-preview-viewer.js?v=12"></script>
+<script src="js/request-modal.js?v=8"></script>
+<script src="js/script.js?v=18"></script>
+<script src="js/notification-bell.js?v=3"></script>
+<script src="js/appointment-notice.js?v=4"></script>
+<script src="../admin/js/logout.js?v=2"></script>
+  </body>
+</html>

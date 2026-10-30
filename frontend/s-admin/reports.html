@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reports - Barangay Bonifacio</title>
+    <link rel="stylesheet" href="css/admins.css?v=37" />
+    <link rel="stylesheet" href="css/style.css?v=6" />
+    <script src="../assets/js/app-dialog.js?v=4"></script>
+    <script src="../admin/js/logout.js?v=2" defer></script>
+    <script src="js/superadmin-session.js?v=1" defer></script>
+    <script src="js/reports.js?v=2" defer></script>
+  </head>
+  <body class="homepage">
+    <nav class="navbar">
+      <div class="admin-user">
+        <div class="admin-profile">A</div>
+        <div class="admin-user-info"><span>Welcome,</span><strong>Admin</strong></div>
+      </div>
+    </nav>
+
+    <div class="sidebar">
+      <div class="barangay-logo"><img src="../assets/images/bimslogo.jpg" alt="Barangay Bonifacio Logo" /><span>Barangay Bonifacio</span></div>
+      <h3>Superadmin Menu</h3>
+      <a href="s-admin-dashboard.html">Dashboard</a>
+      <a href="residents.html">Residents</a>
+      <a href="appoint-admin.html">Appoint Admin</a>
+      <a href="manage-admin.html">Manage Admin</a>
+      <a href="appointments.html">Appointments</a>
+      <a href="reports.html" class="active">Reports</a>
+      <a href="../../backend/user/logout.php" class="logout-link">Logout</a>
+    </div>
+
+    <main class="main-section reports-page">
+      <div class="request-header reports-header">
+        <div><h2>Reports</h2><p>Read-only summaries of residents, document requests, and system activity.</p></div>
+        <button type="button" class="secondary reports-print-button" id="printReports">Print</button>
+      </div>
+      <p id="reportsStatus" class="reports-status" role="status" aria-live="polite"></p>
+
+      <section class="reports-section" aria-labelledby="residentReportsTitle">
+        <div class="reports-section-heading"><div><h3 id="residentReportsTitle">Residents</h3><p>Total registered residents: <strong id="residentReportTotal">—</strong></p></div><div class="reports-export-actions"><a id="exportResidents" class="reports-export" href="../../backend/superadmin/reports.php?report=export&amp;export=residents">Export CSV</a><a id="exportResidentsExcel" class="reports-export reports-export-excel" href="../../backend/superadmin/reports.php?report=export&amp;export=residents&amp;format=xlsx">Export Excel</a></div></div>
+        <div class="reports-grid">
+          <div class="reports-table-wrap"><h4>By resident type</h4><table class="request-table"><thead><tr><th>Resident type</th><th>Count</th></tr></thead><tbody id="residentTypeReportBody"></tbody></table></div>
+          <div class="reports-table-wrap"><h4>By purok</h4><table class="request-table"><thead><tr><th>Purok</th><th>Count</th></tr></thead><tbody id="residentPurokReportBody"></tbody></table></div>
+          <div class="reports-table-wrap"><h4>By age group</h4><table class="request-table"><thead><tr><th>Age group</th><th>Count</th></tr></thead><tbody id="residentAgeReportBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="reports-section" aria-labelledby="documentReportsTitle">
+        <div class="reports-section-heading"><div><h3 id="documentReportsTitle">Document requests</h3><p>Total requests: <strong id="documentReportTotal">—</strong></p></div><div class="reports-export-actions"><a id="exportDocuments" class="reports-export" href="../../backend/superadmin/reports.php?report=export&amp;export=documents">Export CSV</a><a id="exportDocumentsExcel" class="reports-export reports-export-excel" href="../../backend/superadmin/reports.php?report=export&amp;export=documents&amp;format=xlsx">Export Excel</a></div></div>
+        <form id="documentReportFilters" class="reports-filters filters">
+          <label>From <input id="documentDateFrom" type="date" name="date_from" /></label>
+          <label>To <input id="documentDateTo" type="date" name="date_to" /></label>
+          <button type="submit">Apply dates</button>
+          <button type="button" class="secondary" id="clearDocumentDates">Clear</button>
+        </form>
+        <div class="reports-grid">
+          <div class="reports-table-wrap"><h4>By document type</h4><table class="request-table"><thead><tr><th>Document type</th><th>Count</th></tr></thead><tbody id="documentTypeReportBody"></tbody></table></div>
+          <div class="reports-table-wrap"><h4>By status</h4><table class="request-table"><thead><tr><th>Status</th><th>Count</th></tr></thead><tbody id="documentStatusReportBody"></tbody></table></div>
+          <div class="reports-table-wrap"><h4>By month</h4><table class="request-table"><thead><tr><th>Month</th><th>Count</th></tr></thead><tbody id="documentMonthReportBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="reports-section" aria-labelledby="activityReportsTitle">
+        <div class="reports-section-heading"><div><h3 id="activityReportsTitle">System activity</h3><p id="activityReportTotal">Loading activity...</p></div><div class="reports-export-actions"><a id="exportActivity" class="reports-export" href="../../backend/superadmin/reports.php?report=export&amp;export=activity">Export CSV</a><a id="exportActivityExcel" class="reports-export reports-export-excel" href="../../backend/superadmin/reports.php?report=export&amp;export=activity&amp;format=xlsx">Export Excel</a></div></div>
+        <form id="activityReportFilters" class="reports-filters filters">
+          <label>Action <select id="activityAction" name="action"><option value="">All actions</option><option value="appoint_submitted">Admin appointment submitted</option><option value="appointment_declined">Admin appointment declined</option><option value="appointment_cancelled">Admin appointment cancelled</option><option value="proof_uploaded">Appointment proof uploaded</option><option value="appointment_accepted">Admin appointment approved</option><option value="appointment_rejected">Admin appointment rejected</option><option value="admin_activated">Admin activated</option><option value="admin_deactivated">Admin deactivated</option><option value="admin_removed">Admin removed</option><option value="resident_edited">Resident information updated</option></select></label>
+          <label>From <input id="activityDateFrom" type="date" name="date_from" /></label>
+          <label>To <input id="activityDateTo" type="date" name="date_to" /></label>
+          <button type="submit">Apply filters</button>
+          <button type="button" class="secondary" id="clearActivityFilters">Clear</button>
+        </form>
+        <div class="reports-table-wrap"><table class="request-table reports-activity-table"><thead><tr><th>Date</th><th>Action</th><th>Actor</th><th>Target</th><th>Remarks</th></tr></thead><tbody id="activityReportBody"></tbody></table></div>
+        <div class="reports-pagination residents-pagination" aria-label="Activity pagination"><button type="button" class="secondary" id="previousActivity">Previous</button><span id="activityPageInfo">Loading activity...</span><button type="button" id="nextActivity">Next</button></div>
+      </section>
+    </main>
+  </body>
+</html>

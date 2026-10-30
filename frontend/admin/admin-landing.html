@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barangay Bonifacio Information Management System</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css?v=74" />
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+    <link rel="stylesheet" href="css/admin-notifications.css?v=9" />
+    <script src="../assets/js/app-dialog.js?v=4"></script>
+  </head>
+
+  <body class="homepage">
+
+  <!-- NAVIGATION -->
+    <nav class="navbar">
+      <div class="admin-user">
+        <div class="admin-profile">A</div>
+        <div class="admin-user-info">
+          <span>Welcome,</span>
+          <strong>Admin</strong>
+        </div>
+      </div>
+      <div class="navbar-right">
+        <div class="notif-wrap" data-notification-mode="admin">
+          <button type="button" id="notifBellBtn" class="notif-bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="notifPanel"><i class="fi fi-rr-bell" aria-hidden="true"></i><span class="notif-dot" id="notifDot" hidden></span></button>
+          <div id="notifPanel" class="notif-panel" role="dialog" aria-label="Notifications" hidden></div>
+        </div>
+      </div>
+    </nav>
+
+
+    <div class="sidebar">
+      <div class="barangay-logo">
+        <img src="../assets/images/bimslogo.jpg" alt="Barangay Bonifacio Logo" />
+        <span>Barangay Bonifacio</span>
+      </div>
+
+      <h3>Admin Menu</h3>
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="residents.html">Residents</a>
+      <a href="admin-docsreq.html">Request Documents</a>
+      <a href="request-history.html">Requests History</a>
+      <a href="user-verification.html">Verify User</a>
+      <a href="../../backend/user/logout.php" class="logout-link">Logout</a>
+    </div>
+
+  <!-- MAIN SECTION -->
+  <main class="main-section">
+    <div class="request-header">
+      <h2>Admin Portal</h2>
+      <p>Welcome to the Barangay Bonifacio Management Administration panel.</p>
+    </div>
+  </main>
+
+  <script src="js/logout.js?v=2"></script>
+  <script src="js/script.js?v=7"></script>
+  <script src="../user/js/notification-bell.js?v=3"></script>
+  <script src="js/admin-badges.js?v=1"></script>
+</body>
+</html>

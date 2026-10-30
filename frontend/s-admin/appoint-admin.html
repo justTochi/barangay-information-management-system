@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Appoint Admin - Barangay Bonifacio</title>
+  <link rel="stylesheet" href="css/admins.css?v=37" />
+    <link rel="stylesheet" href="css/style.css?v=6" />
+    <script src="../assets/js/app-dialog.js?v=4"></script>
+    <script src="../admin/js/logout.js?v=2" defer></script>
+    <script src="js/superadmin-session.js?v=1" defer></script>
+    <script src="js/appoint-admin.js?v=5" defer></script>
+  </head>
+  <body class="homepage">
+    <nav class="navbar">
+      <div class="admin-user">
+        <div class="admin-profile">A</div>
+        <div class="admin-user-info">
+          <span>Welcome,</span>
+          <strong>Admin</strong>
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar">
+      <div class="barangay-logo">
+        <img src="../assets/images/bimslogo.jpg" alt="Barangay Bonifacio Logo" />
+        <span>Barangay Bonifacio</span>
+      </div>
+      <h3>Superadmin Menu</h3>
+      <a href="s-admin-dashboard.html">Dashboard</a>
+      <a href="residents.html">Residents</a>
+      <a href="appoint-admin.html" class="active">Appoint Admin</a>
+      <a href="manage-admin.html">Manage Admin</a>
+      <a href="appointments.html">Appointments</a>
+      <a href="reports.html">Reports</a>
+      <a href="../../backend/user/logout.php" class="logout-link">Logout</a>
+    </div>
+
+    <main class="main-section residents-page">
+      <div class="request-header">
+        <h2>Appoint Admin</h2>
+        <p>Search verified residents who are eligible for an admin appointment.</p>
+      </div>
+
+      <section class="residents-panel" aria-label="Eligible residents">
+        <form class="residents-toolbar filters" id="appointAdminSearch">
+          <label class="resident-search">
+            <span class="sr-only">Search eligible residents</span>
+            <input type="search" id="appointAdminSearchInput" placeholder="Search by name, ID, or email" />
+          </label>
+          <button type="submit">Search</button>
+        </form>
+        <div class="residents-table-container">
+          <table class="request-table residents-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Resident</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Resident Type</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="appointAdminTableBody">
+              <tr>
+                <td colspan="6">Eligible residents will appear here.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="residents-pagination" id="appointAdminPagination">
+          <span id="appointAdminPageInfo">Loading eligible residents...</span>
+          <div>
+            <button type="button" class="secondary" id="appointAdminPrevious" disabled>Previous</button>
+            <button type="button" id="appointAdminNext" disabled>Next</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="message-dialog appoint-admin-dialog" id="appointAdminDialog" aria-labelledby="appointAdminDialogTitle">
+      <div class="appoint-admin-dialog-heading">
+        <h2 id="appointAdminDialogTitle">Appoint as Admin</h2>
+      </div>
+      <p id="appointAdminResidentName"></p>
+      <form id="appointAdminForm">
+        <input type="hidden" id="appointAdminResidentId" name="resident_id" />
+        <div class="manage-request-actions appoint-admin-actions">
+          <button type="button" class="secondary" id="cancelAppointAdmin">Cancel</button>
+          <button type="submit" id="submitAppointAdmin">Send Appointment</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

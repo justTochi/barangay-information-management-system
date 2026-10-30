@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barangay Bonifacio Information Management System</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=74" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <script src="../assets/js/app-dialog.js?v=4"></script>
+</head>
+
+<body class="homepage my-requests-page">
+
+  <!-- USER NAVBAR -->
+  <nav class="navbar">
+    <a class="user-display profile-nav-link" href="my-profile.html" aria-label="Open My Profile">
+      <div class="user-profile">
+        U
+      </div>
+
+      <div class="user-info">
+        <span>Welcome,</span>
+        <strong>User</strong>
+      </div>
+    </a>
+
+    <div class="navbar-right">
+      <div class="notif-wrap">
+        <button type="button" id="notifBellBtn" class="notif-bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="notifPanel"><i class="fi fi-rr-bell" aria-hidden="true"></i><span class="notif-dot" id="notifDot" hidden></span></button>
+        <div id="notifPanel" class="notif-panel" role="dialog" aria-label="Notifications" hidden></div>
+      </div>
+      <details class="sidebar-toggle"><summary aria-controls="residentSidebar">Menu</summary></details>
+    </div>
+  </nav>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="residentSidebar">
+    <div class="barangay-logo">
+      <img src="../assets/images/bimslogo.jpg" alt="Barangay Bonifacio Logo">
+      <span>Barangay Bonifacio</span>
+    </div>
+
+    <h3>Menu</h3>
+
+    <a href="user-dashboard.html">Dashboard</a>
+    <a href="document-request.html">Request Documents</a>
+    <a href="my-request.html" class="active">My Requests</a>
+    <a href="my-profile.html">My Profile</a>
+    <a href="../../backend/user/logout.php" class="logout-link">Logout</a>
+  </div>
+
+  <!-- MAIN SECTION -->
+  <main class="main-section">
+    <div class="request-header">
+      <h2>My Requests</h2>
+      <p>View your submitted document requests and their status.</p>
+    </div>
+
+    <div class="request-table-container">
+      <div class="table-toolbar">
+        <div class="search-box-wrapper">
+          <input type="text" id="myRequestSearch" class="search-input" placeholder="Search by ID, document, purpose, status, or date" autocomplete="off" aria-label="Search requests" />
+        </div>
+      </div>
+
+      <table class="request-table is-hidden" id="myRequestTable">
+        <thead>
+          <tr>
+            <th>Request ID</th>
+            <th>Document</th>
+            <th>Purpose</th>
+            <th>Date Requested</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="myRequestsTableBody"></tbody>
+      </table>
+
+      <div id="tableStateContainer" class="table-state-box">
+        <div class="modal-spinner"></div>
+        <p>Loading your document requests...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- DOCUMENT REQUEST DETAILS MODAL -->
+  <div class="doc-modal" id="docRequestModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="doc-modal-content">
+      <div class="doc-modal-header">
+        <h2 id="modalTitle">Document Request Details</h2>
+        <button type="button" class="close-modal" id="closeDocModal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <!-- Modal Dynamic Body -->
+      <div class="doc-modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- CANCEL CONFIRM DIALOG -->
+  <dialog id="cancelRequestDialog" class="message-dialog">
+    <h2 id="cancelDialogTitle">Cancel this request?</h2>
+    <p id="cancelDialogMessage">Your request for this document will be cancelled. You can submit a new request later.</p>
+    <form method="dialog">
+      <button type="button" id="cancelDialogKeepBtn" class="secondary">Keep Request</button>
+      <button type="button" id="cancelDialogConfirmBtn" class="danger">Yes, Cancel Request</button>
+    </form>
+  </dialog>
+
+  <script src="../assets/js/document-preview-viewer.js?v=12"></script>
+  <script src="js/request-modal.js?v=8"></script>
+  <script src="js/script.js?v=17"></script>
+  <script src="js/notification-bell.js?v=3"></script>
+  <script src="js/appointment-notice.js?v=4"></script>
+  <script src="../admin/js/logout.js?v=2"></script>
+</body>
+</html>

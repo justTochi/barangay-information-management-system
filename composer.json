@@ -1,0 +1,8 @@
+{
+    "require": {
+        "phpmailer/phpmailer": "^7.1",
+        "rootscratch/psgc": "^1.1",
+        "setasign/fpdi": "^2.6",
+        "tecnickcom/tcpdf": "^6.8"
+    }
+}

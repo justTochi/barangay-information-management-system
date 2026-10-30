@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Barangay Information Management System</title>
+  <link rel="stylesheet"
+    href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=74" />
+  <script src="../assets/js/app-dialog.js?v=3"></script>
+  <script src="../assets/js/password-validation.js?v=1"></script>
+
+  <style>
+    /* Login <-> Register page transition (self-contained) */
+    @keyframes authInFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-80px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes authInFromRight {
+      from {
+        opacity: 0;
+        transform: translateX(80px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes authOutToLeft {
+      from {
+        opacity: 1;
+        transform: none;
+      }
+
+      to {
+        opacity: 0;
+        transform: translateX(-80px);
+      }
+    }
+
+    @keyframes authOutToRight {
+      from {
+        opacity: 1;
+        transform: none;
+      }
+
+      to {
+        opacity: 0;
+        transform: translateX(80px);
+      }
+    }
+
+    @keyframes authFadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes authFadeOut {
+      from {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+      }
+    }
+
+    .login-page .auth-card.inner-content {
+      animation: authInFromLeft 0.35s ease-out backwards !important;
+    }
+
+    .login-page .auth-card.inner-content.auth-leaving {
+      animation: authOutToLeft 0.3s ease-in forwards !important;
+      pointer-events: none;
+    }
+
+    /* Reduced-motion users get a short fade instead of a slide */
+    @media (prefers-reduced-motion: reduce) {
+      .login-page .auth-card.inner-content {
+        animation: authFadeIn 0.2s ease-out backwards !important;
+      }
+
+      .login-page .auth-card.inner-content.auth-leaving {
+        animation: authFadeOut 0.2s ease-in forwards !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="account-page login-page">
+  <main class="auth-page">
+    <section class="auth-card inner-content slide-from-left" id="innerContent" aria-labelledby="login-title">
+      <!-- LOGIN VIEW -->
+      <div id="loginViewSection" class="auth-view-section">
+        <img class="auth-logo" src="../assets/images/systemLogo.png"
+          alt="Barangay Information Management System logo" />
+        <p class="eyebrow">Barangay Information Management System</p>
+        <h1 id="login-title">Welcome back</h1>
+        <p class="intro">Sign in to continue to your account.</p>
+
+        <form class="login-form auth-form" id="loginForm">
+          <div class="form-group">
+            <input type="email" name="email" placeholder="Email Address" autocomplete="email" aria-label="Email Address"
+              required />
+          </div>
+
+          <div class="form-group password-group">
+            <div class="password-control">
+              <input type="password" name="password" placeholder="Password" autocomplete="current-password"
+                aria-label="Password" required />
+              <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+                <i class="fi fi-rr-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="forgot-link-wrap">
+            <a href="#" id="toForgotPassword" class="forgot-link">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn-login primary-button">Log In</button>
+        </form>
+
+        <p class="register-link switch-link">
+          Don't have an account?
+          <a href="register.html" id="toRegister">Register</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FORGOT PASSWORD MODAL -->
+  <dialog id="forgotPasswordModal" class="forgot-password-modal" aria-labelledby="forgotPasswordTitle">
+    <div class="forgot-password-modal-header">
+      <div>
+        <p class="fp-eyebrow">Account recovery</p>
+        <h2 id="forgotPasswordTitle">Forgot Password</h2>
+      </div>
+      <button type="button" class="fp-modal-close" id="closeForgotPassword"
+        aria-label="Close password reset">&times;</button>
+    </div>
+
+    <div id="forgotPasswordSection" class="auth-view-section">
+      <!-- STAGE 1: ENTER EMAIL -->
+      <div id="fpStageEmail" class="fp-stage active">
+        <p class="fp-instruction">Enter your registered email address to receive a verification code.</p>
+        <form id="fpEmailForm" class="fp-form" novalidate>
+          <div class="form-group">
+            <input type="email" id="fpEmailInput" name="email" placeholder="Email Address" required
+              autocomplete="email" />
+            <span class="field-error" id="fpEmailError" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn-primary fp-btn-submit" id="fpSendCodeBtn">Send Verification Code</button>
+        </form>
+      </div>
+
+      <!-- STAGE 3: RESET PASSWORD -->
+      <div id="fpStagePassword" class="fp-stage" hidden>
+        <p class="fp-instruction">Create a new password (8–20 characters).</p>
+        <form id="fpPasswordForm" class="fp-form" novalidate>
+          <div class="form-group password-toggle-group">
+            <input type="password" id="fpNewPassword" name="new_password" minlength="8" maxlength="20"
+              placeholder="New Password" required autocomplete="new-password" />
+            <button type="button" class="password-toggle-btn" aria-label="Toggle password visibility"
+              data-target="fpNewPassword">Show</button>
+            <span class="field-error" id="fpNewPasswordError" aria-live="polite"></span>
+          </div>
+          <div class="form-group password-toggle-group">
+            <input type="password" id="fpConfirmPassword" name="confirm_password" minlength="8" maxlength="20"
+              placeholder="Confirm New Password" required autocomplete="new-password" />
+            <button type="button" class="password-toggle-btn" aria-label="Toggle confirm password visibility"
+              data-target="fpConfirmPassword">Show</button>
+            <span class="field-error" id="fpConfirmPasswordError" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn-primary fp-btn-submit" id="fpSubmitPasswordBtn">Reset Password</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- LOGIN SUCCESS -->
+  <dialog id="login-success" class="message-dialog">
+    <h2>Welcome!</h2>
+    <p id="login-success-message"></p>
+
+    <form method="dialog" id="login-success-form">
+      <button>Continue</button>
+    </form>
+  </dialog>
+
+  <!-- LOGIN ERROR -->
+  <dialog id="login-error" class="message-dialog">
+    <h2>Login Failed</h2>
+    <p id="login-error-message"></p>
+
+    <form method="dialog">
+      <button>OK</button>
+    </form>
+  </dialog>
+
+  <script src="../assets/js/verify-dialog.js?v=7"></script>
+  <script src="js/script.js?v=23"></script>
+
+  <script>
+    //animation
+    (function () {
+      var card = document.getElementById("innerContent");
+      if (!card) return;
+      var target = "register.html";
+      var leaving = false;
+
+      document.addEventListener("click", function (e) {
+        var link = e.target.closest && e.target.closest("a[href]");
+        if (!link || link.getAttribute("href") !== target) return;
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === "_blank") return;
+
+        e.preventDefault();
+        if (leaving) return;
+        leaving = true;
+        card.classList.add("auth-leaving");
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setTimeout(function () { window.location.href = link.href; }, reduced ? 200 : 300);
+      }, true);
+
+      // Back button can restore the page from cache with the card hidden.
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) { leaving = false; card.classList.remove("auth-leaving"); }
+      });
+    })();
+  </script>
+</body>
+
+</html>

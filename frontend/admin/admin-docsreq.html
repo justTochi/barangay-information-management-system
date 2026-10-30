@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barangay Bonifacio Information Management System</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=74">
+  <link rel="stylesheet"
+    href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="css/admin-notifications.css?v=9">
+  <script src="../assets/js/app-dialog.js?v=4"></script>
+</head>
+
+<body class="homepage split-view">
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="admin-user">
+      <div class="admin-profile">A</div>
+      <div class="admin-user-info">
+        <span>Welcome,</span>
+        <strong>Admin</strong>
+      </div>
+    </div>
+    <div class="navbar-right">
+      <div class="notif-wrap" data-notification-mode="admin">
+        <button type="button" id="notifBellBtn" class="notif-bell" aria-label="Notifications" aria-haspopup="true"
+          aria-expanded="false" aria-controls="notifPanel"><i class="fi fi-rr-bell" aria-hidden="true"></i><span
+            class="notif-dot" id="notifDot" hidden></span></button>
+        <div id="notifPanel" class="notif-panel" role="dialog" aria-label="Notifications" hidden></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="barangay-logo">
+      <img src="../assets/images/bimslogo.jpg" alt="Barangay Bonifacio Logo">
+      <span>Barangay Bonifacio</span>
+    </div>
+    <h3>Admin Menu</h3>
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="residents.html">Residents</a>
+    <a href="admin-docsreq.html" class="active">Request Documents</a>
+    <a href="request-history.html">Requests History</a>
+    <a href="user-verification.html">Verify User</a>
+    <a href="../../backend/user/logout.php" class="logout-link">Logout</a>
+  </div>
+
+  <!-- MAIN SECTION -->
+  <main class="main-section">
+    <div class="request-header">
+      <h2>Documents Requests</h2>
+      <p>View submitted document requests and their status.</p>
+    </div>
+    <div class="docsreq-filters" id="requestFilters">
+      <label class="docsreq-filter-search"><input id="requestSearch" type="search"
+          placeholder="Search resident, request ID, or document" /></label>
+      <label class="docsreq-filter-status"><select id="requestStatusFilter">
+          <option value="active">Pending and In Process</option>
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="approved">In Process</option>
+          <option value="completed">Completed</option>
+          <option value="rejected">Rejected</option>
+          <option value="cancelled">Cancelled</option>
+        </select></label>
+      <button type="button" class="secondary" id="resetRequestFilters">Reset Filter</button>
+    </div>
+
+    <!-- REQUEST TABLE AND DETAILS -->
+    <div class="request-layout" id="requestLayout">
+      <div class="request-table-container" tabindex="0" aria-label="Document request list">
+        <table class="request-table">
+          <thead>
+            <tr>
+              <th>Resident</th>
+              <th>Document</th>
+              <th>Requested</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-id="req-001" data-name="Clint Sillano" data-document="Certificate of Residency"
+              data-purpose="School Enrollment" data-description="Required for school enrollment."
+              data-date="August 22, 2026" data-address="Purok 3, Barangay Bonifacio" data-birthdate="March 4, 2005">
+              <td>Clint Sillano<small>Request #001</small></td>
+              <td>Certificate of Residency</td>
+              <td>Aug 22, 2026</td>
+              <td><span class="status pending">Pending</span></td>
+            </tr>
+
+            <tr data-id="req-002" data-name="Jeremiah Roberto" data-document="Certificate of Indigency"
+              data-purpose="Financial Assistance" data-description="Required for financial assistance."
+              data-date="August 20, 2026" data-address="Purok 2, Barangay Bonifacio" data-birthdate="June 12, 2004">
+              <td>Jeremiah Roberto<small>Request #002</small></td>
+              <td>Certificate of Indigency</td>
+              <td>Aug 20, 2026</td>
+              <td><span class="status pending">Pending</span></td>
+            </tr>
+
+            <tr data-id="req-003" data-name="John Emmanual Lintag" data-document="Barangay Clearance"
+              data-purpose="Employment" data-description="Required for an employment application."
+              data-date="August 18, 2026" data-address="Purok 1, Barangay Bonifacio" data-birthdate="January 15, 2003">
+              <td>John Emmanual Lintag<small>Request #003</small></td>
+              <td>Barangay Clearance</td>
+              <td>Aug 18, 2026</td>
+              <td><span class="status pending">Pending</span></td>
+            </tr>
+
+            <tr data-id="req-004" data-name="Angelo Basi" data-document="Certificate of Good Moral"
+              data-purpose="Scholarship" data-description="Required for a scholarship application."
+              data-date="August 15, 2026" data-address="Purok 4, Barangay Bonifacio"
+              data-birthdate="September 20, 2004">
+              <td>Angelo Basi<small>Request #004</small></td>
+              <td>Certificate of Good Moral</td>
+              <td>Aug 15, 2026</td>
+              <td><span class="status pending">Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- RESIDENT DETAILS -->
+      <div class="request-details" id="requestDetails" tabindex="0" aria-label="Selected resident request details">
+        <div class="details-heading">
+          <div>
+            <span class="status pending" id="detailStatus">Pending</span>
+            <h2 id="detailName">Resident Name</h2>
+            <p id="detailDocument">Document Name</p>
+            <small id="detailReference">Request #001</small>
+          </div>
+        </div>
+
+        <div class="details-section">
+          <h4>Resident Profile</h4>
+          <div class="details-row">
+            <span>Address</span>
+            <strong id="detailAddress">Not provided</strong>
+          </div>
+          <div class="details-row">
+            <span>Birthdate</span>
+            <strong id="detailBirthdate">Not provided</strong>
+          </div>
+          <div class="details-row">
+            <span>Birthplace</span>
+            <strong id="detailBirthplace">Not available</strong>
+          </div>
+          <div class="details-row">
+            <span>Resident Type</span>
+            <strong id="detailResidentType">Not available</strong>
+          </div>
+          <div class="details-row">
+            <span>Residing Since</span>
+            <strong id="detailResidingSince">Not available</strong>
+          </div>
+          <div class="details-row">
+            <span>Length of Residency</span>
+            <strong id="detailLengthOfResidency">Not available</strong>
+          </div>
+        </div>
+
+        <div class="details-section">
+          <h4>Request Details</h4>
+          <div class="details-row">
+            <span>Purpose</span>
+            <strong id="detailPurpose">Not provided</strong>
+          </div>
+          <div class="details-description">
+            <strong>Description</strong>
+            <p id="detailDescription">No description provided.</p>
+          </div>
+        </div>
+
+        <div id="detailDocumentPreview" hidden></div>
+
+        <!-- REJECTION NOTICE BOX (Visible when status is Rejected) -->
+        <div class="rejection-notice-box" id="detailRejectionBox" style="display: none;">
+          <h5 id="detailNoticeHeading">Reason for Rejection</h5>
+          <p id="detailRejectionText">No remarks provided.</p>
+          <small id="detailNoticeDate"></small>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="details-actions" id="detailsActions">
+          <button type="button" id="rejectRequest">Reject</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- APPROVE CONFIRMATION DIALOG -->
+  <dialog id="approveDialog" class="message-dialog">
+    <h2>Start Processing</h2>
+    <p>This dialog is retained for compatibility.</p>
+    <form method="dialog">
+      <button type="button" class="secondary" id="cancelApprove">Cancel</button>
+      <button type="button" id="confirmApprove">Start Processing</button>
+    </form>
+  </dialog>
+
+  <!-- REJECT CONFIRMATION DIALOG -->
+  <dialog id="rejectDialog" class="message-dialog" style="width: 480px; max-width: 95%;">
+    <h2>Reject Document Request?</h2>
+    <p style="margin-bottom: 15px;">Are you sure you want to reject this document request? Please select a reason below:
+    </p>
+    <div class="reject-form" style="margin-bottom: 20px;">
+      <label for="rejectReasonSelect">Reason for Rejection</label>
+      <select id="rejectReasonSelect">
+        <option value="" disabled selected hidden>Select a reason</option>
+        <option value="Incomplete description">Incomplete description</option>
+        <option value="Incorrect or incomplete information">Incorrect or incomplete information</option>
+        <option value="Missing supporting information">Missing supporting information</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="rejectExplanation" style="margin-top: 10px;">Explanation / Instructions for Resident</label>
+      <textarea id="rejectExplanation" placeholder="Explain what the resident needs to correct..." rows="4"></textarea>
+      <p id="rejectErrorMsg" style="color: #dc2626; font-size: 12px; margin-top: 4px; display: none;">Please select a
+        reason and provide an explanation.</p>
+    </div>
+
+    <form method="dialog" style="display: flex; justify-content: flex-end; gap: 10px;">
+      <button type="button" class="secondary" id="cancelReject">Cancel</button>
+      <button type="button" class="confirm-reject" id="confirmReject">Confirm Rejection</button>
+    </form>
+  </dialog>
+
+  <!-- COMBINED REQUEST PROCESSING AND NOTIFICATION MODAL -->
+  <dialog id="manageRequestDialog" class="message-dialog manage-request-dialog" aria-labelledby="manageRequestTitle">
+    <h2 id="manageRequestTitle">Manage Request</h2>
+    <p id="manageRequestIntro">Review the request and send a notification to the resident.</p>
+    <p id="managePrintQuestion" class="manage-print-question" hidden>Was the document printed?</p>
+    <div class="manage-request-summary">
+      <div><span>Resident</span><strong id="manageResidentName"></strong></div>
+      <div><span>Document</span><strong id="manageDocumentType"></strong></div>
+      <div><span>Current status</span><strong id="manageCurrentStatus"></strong></div>
+    </div>
+    <label class="manage-message-label" for="manageRequestMessage">Notification message</label>
+    <textarea id="manageRequestMessage" maxlength="300" rows="5" required></textarea>
+    <p id="manageRequestError" class="manage-request-error" role="alert"></p>
+    <form method="dialog" class="manage-request-actions">
+      <button type="button" class="secondary" id="cancelManageRequest">Cancel</button>
+      <button type="button" id="processAndNotify">Process and Notify</button>
+      <button type="button" id="completeAndNotify">Complete and Notify</button>
+    </form>
+  </dialog>
+
+  <!-- NOTIFICATION / FEEDBACK DIALOG -->
+  <dialog id="messageDialog" class="message-dialog">
+    <h2 id="messageDialogTitle">Notice</h2>
+    <p id="messageDialogText"></p>
+    <form method="dialog">
+      <button type="button" id="messageDialogClose">OK</button>
+    </form>
+  </dialog>
+
+  <!-- REVERT TO IN PROCESS DIALOG -->
+  <dialog id="revertDialog" class="message-dialog revert-dialog" aria-labelledby="revertDialogTitle"
+    aria-describedby="revertDialogIntro">
+    <h2 id="revertDialogTitle">Revert to In Process</h2>
+    <p id="revertDialogIntro">This sets the request back to In Process and notifies the resident.</p>
+    <div class="revert-form">
+      <label for="revertReason">Reason</label>
+      <select id="revertReason" required>
+        <option value="" disabled selected hidden>Select a reason</option>
+        <option value="printing_interrupted">Printing was interrupted</option>
+        <option value="printer_problem">Printer problem</option>
+        <option value="document_error">Error found in the document</option>
+        <option value="completed_by_mistake">Marked as completed by mistake</option>
+        <option value="other">Other</option>
+      </select>
+      <label for="revertDescription">Description</label>
+      <textarea id="revertDescription" rows="4" minlength="10" maxlength="300" required></textarea>
+      <p id="revertError" class="revert-error" role="alert"></p>
+    </div>
+    <form method="dialog" class="revert-actions">
+      <button type="button" class="secondary" id="cancelRevert">Cancel</button>
+      <button type="button" id="confirmRevert" disabled>Revert</button>
+    </form>
+  </dialog>
+
+  <script src="js/logout.js?v=2"></script>
+  <script src="../assets/js/document-preview-viewer.js?v=12"></script>
+  <script src="js/script.js?v=15"></script>
+  <script src="../user/js/notification-bell.js?v=3"></script>
+  <script src="js/admin-badges.js?v=1"></script>
+</body>
+
+</html>
